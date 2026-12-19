@@ -6,9 +6,7 @@
 #define NOGDI
 #include <windows.h>
 #endif
-#include "square.h"
-#include "rectangle.h"
-#include "triangle.h"
+#include "shapes.h"
 
 double read_size(const char *prompt);
 
@@ -18,7 +16,6 @@ int main(void)
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    // 1. Создаём три фигуры.
     Square *s = square_create();
     Rectangle *r = rectangle_create();
     Triangle *t = triangle_create();
@@ -31,7 +28,6 @@ int main(void)
         return 1;
     }
 
-    // 2. Выбираем фигуру, вводим размеры и вызываем метод area.
     while (1) {
         int choice;
         printf("\n1 - %s   2 - %s   3 - %s   0 - Выход\n", s->name, r->name, t->name);
@@ -57,14 +53,12 @@ int main(void)
         }
     }
 
-    // 3. Освобождаем память.
     free(s);
     free(r);
     free(t);
     return 0;
 }
 
-// Читаем один положительный размер. Ноль означает конец ввода.
 double read_size(const char *prompt)
 {
     char text[32], extra;
@@ -76,7 +70,6 @@ double read_size(const char *prompt)
         for (int i = 0; text[i] != '\0'; i++) {
             if (text[i] == ',') text[i] = '.';
         }
-        // Если после числа есть лишний символ, просим ввести заново.
         if (sscanf(text, "%lf%c", &x, &extra) == 1 && x > 0 && isfinite(x)) return x;
         puts("Введите число больше нуля.");
     }
